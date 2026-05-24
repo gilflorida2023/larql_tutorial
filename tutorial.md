@@ -62,7 +62,7 @@ Downloads a complete vindex from HuggingFace — metadata, gate vectors,
 embeddings, AND quantized attention/FFN weights. No conversion needed.
 
 ```bash
-if [ -d "./gemma3-4b.vindex" ]; then
+if [ -d "./gemma3-4b.vindex" ] && [ -f "./gemma3-4b.vindex/gate_vectors.bin" ]; then
   echo "Vindex already exists — skipping download"
 else
   mkdir -p ./gemma3-4b.vindex && cd ./gemma3-4b.vindex
@@ -267,7 +267,7 @@ every file directly and work around this.
 ### Option 1: Granite 4.1 8B (complete vindex, DESCRIBE + INFER)
 
 ```bash
-if [ -d "./granite-4.1-8b.vindex" ]; then
+if [ -d "./granite-4.1-8b.vindex" ] && [ -f "./granite-4.1-8b.vindex/gate_vectors.bin" ]; then
   echo "Vindex already exists — skipping download"
 else
   mkdir -p ./granite-4.1-8b.vindex && cd ./granite-4.1-8b.vindex
@@ -302,7 +302,7 @@ all 30 MoE layer weights) but **not** the gate vectors needed for
 knowledge-graph queries. DESCRIBE and WALK return no edges.
 
 ```bash
-if [ -d "./gemma4-26b.vindex" ]; then
+if [ -d "./gemma4-26b.vindex" ] && [ -f "./gemma4-26b.vindex/index.json" ]; then
   echo "Vindex already exists — skipping download"
 else
   mkdir -p ./gemma4-26b.vindex && cd ./gemma4-26b.vindex
