@@ -62,10 +62,10 @@ Downloads a complete vindex from HuggingFace — metadata, gate vectors,
 embeddings, AND quantized attention/FFN weights. No conversion needed.
 
 ```bash
-if [ -d "/home/first/gemma3-4b.vindex" ]; then
+if [ -d "./gemma3-4b.vindex" ]; then
   echo "Vindex already exists — skipping download"
 else
-  mkdir -p /home/first/gemma3-4b.vindex && cd /home/first/gemma3-4b.vindex
+  mkdir -p ./gemma3-4b.vindex && cd ./gemma3-4b.vindex
   for f in \
     index.json tokenizer.json feature_labels.json down_meta.bin \
     embeddings.bin gate_vectors.bin \
@@ -85,14 +85,14 @@ All 13 files (~6.9 GB) — browse plus inference in one pass.
 Only needed if you want a custom extraction. Requires 32+ GB RAM.
 
 ```bash
-cp /home/first/gemma3-4b.vindex/tokenizer.json ~/
-larql convert gguf-to-vindex ~/gemma3-4b.gguf \
-  -o ~/gemma3-4b.vindex \
+cp ./gemma3-4b.vindex/tokenizer.json ./
+larql convert gguf-to-vindex ./gemma3-4b.gguf \
+  -o ./gemma3-4b.vindex \
   --level browse \
   --f16
 ```
 
-(If you don't have a GGUF copy yet: `cp "$GGUF" ~/gemma3-4b.gguf`)
+(If you don't have a GGUF copy yet: `cp "$GGUF" ./gemma3-4b.gguf`)
 
 ---
 
@@ -105,7 +105,7 @@ larql repl
 Connect:
 
 ```lql
-USE "/home/first/gemma3-4b.vindex";
+USE "./gemma3-4b.vindex";
 STATS;
 ```
 
@@ -148,7 +148,7 @@ INFER "What is the capital of France?" TOP 5;
 ## 5. One-shot LQL (no REPL)
 
 ```bash
-larql lql 'USE "/home/first/gemma3-4b.vindex"; DESCRIBE "France";'
+larql lql 'USE "./gemma3-4b.vindex"; DESCRIBE "France";'
 ```
 
 ---
@@ -186,14 +186,14 @@ download includes Q4_K attention and FFN weights.
 
 ```bash
 larql repl
-  > USE "/home/first/gemma3-4b.vindex";
+  > USE "./gemma3-4b.vindex";
   > INFER "What is the capital of France?" TOP 5;
 ```
 
 Or one-shot:
 
 ```bash
-larql lql 'USE "/home/first/gemma3-4b.vindex"; INFER "What is the capital of France?" TOP 5;'
+larql lql 'USE "./gemma3-4b.vindex"; INFER "What is the capital of France?" TOP 5;'
 ```
 
 The GGUF conversion route (`--level inference`) is only needed for
@@ -205,7 +205,7 @@ custom extraction (requires 32+ GB RAM, 30-60 minutes).
 
 | Error | Cause | Fix |
 |-------|-------|-----|
-| `vindex not found: <name>` | USE needs a filesystem path | Use an absolute path: `USE "/home/first/gemma3-4b.vindex"` |
+| `vindex not found: <name>` | USE needs a filesystem path | Use a path relative to the repo: `USE "./gemma3-4b.vindex"` |
 | `no backend loaded` | No vindex connected | Run `USE "<path>"` first |
 | `tokenizer.json not found` | Missing tokenizer next to GGUF | Copy `tokenizer.json` to the same directory as the GGUF file |
 | `k-quant weights not found` | Missing weight files | Run the download script in Step 3 Option A again |
@@ -217,11 +217,11 @@ custom extraction (requires 32+ GB RAM, 30-60 minutes).
 
 | Path | Contents |
 |------|----------|
-| `~/gemma3-4b.vindex/` | Full vindex (DESCRIBE, WALK, INFER, INSERT) |
-| `~/gemma3-4b.gguf` | GGUF file (copy from Ollama) |
+| `./gemma3-4b.vindex/` | Full vindex (DESCRIBE, WALK, INFER, INSERT) |
+| `./gemma3-4b.gguf` | GGUF file (copy from Ollama) |
 | `/usr/share/ollama/.ollama/models/blobs/sha256-*` | Ollama's GGUF blobs |
 | `/usr/share/ollama/.ollama/models/manifests/` | Ollama manifests |
-| `/home/first/.cache/larql/local/` | LarQL local cache |
+| `~/.cache/larql/local/` | LarQL local cache |
 
 ---
 
@@ -230,17 +230,17 @@ custom extraction (requires 32+ GB RAM, 30-60 minutes).
 ```bash
 # Knowledge browse (instant)
 larql repl
-  > USE "/home/first/gemma3-4b.vindex";
+  > USE "./gemma3-4b.vindex";
   > DESCRIBE "France";
 
 # Inference (runs locally, no Ollama needed)
-larql lql 'USE "/home/first/gemma3-4b.vindex"; INFER "What is 2+2?" TOP 5;'
+larql lql 'USE "./gemma3-4b.vindex"; INFER "What is 2+2?" TOP 5;'
 
 # Chat (always works, uses Ollama)
 ollama run gemma3:4b "What is the capital of France?"
 
 # Knowledge editing
-larql lql 'USE "/home/first/gemma3-4b.vindex"; INSERT INTO EDGES (entity, relation, target) VALUES ("France", "capital", "Paris");'
+larql lql 'USE "./gemma3-4b.vindex"; INSERT INTO EDGES (entity, relation, target) VALUES ("France", "capital", "Paris");'
 ```
 
 ---
@@ -267,10 +267,10 @@ every file directly and work around this.
 ### Option 1: Granite 4.1 8B (complete vindex, DESCRIBE + INFER)
 
 ```bash
-if [ -d "/home/first/granite-4.1-8b.vindex" ]; then
+if [ -d "./granite-4.1-8b.vindex" ]; then
   echo "Vindex already exists — skipping download"
 else
-  mkdir -p /home/first/granite-4.1-8b.vindex && cd /home/first/granite-4.1-8b.vindex
+  mkdir -p ./granite-4.1-8b.vindex && cd ./granite-4.1-8b.vindex
   for f in \
     index.json tokenizer.json tokenizer_config.json generation_config.json \
     chat_template.jinja special_tokens_map.json \
@@ -288,9 +288,9 @@ fi
 Use it:
 
 ```bash
-larql lql 'USE "/home/first/granite-4.1-8b.vindex"; STATS;'
-larql lql 'USE "/home/first/granite-4.1-8b.vindex"; DESCRIBE "Einstein" BRIEF;'
-larql lql 'USE "/home/first/granite-4.1-8b.vindex"; INFER "What is the capital of France?" TOP 5;'
+larql lql 'USE "./granite-4.1-8b.vindex"; STATS;'
+larql lql 'USE "./granite-4.1-8b.vindex"; DESCRIBE "Einstein" BRIEF;'
+larql lql 'USE "./granite-4.1-8b.vindex"; INFER "What is the capital of France?" TOP 5;'
 ```
 
 ---
@@ -302,10 +302,10 @@ all 30 MoE layer weights) but **not** the gate vectors needed for
 knowledge-graph queries. DESCRIBE and WALK return no edges.
 
 ```bash
-if [ -d "/home/first/gemma4-26b.vindex" ]; then
+if [ -d "./gemma4-26b.vindex" ]; then
   echo "Vindex already exists — skipping download"
 else
-  mkdir -p /home/first/gemma4-26b.vindex && cd /home/first/gemma4-26b.vindex
+  mkdir -p ./gemma4-26b.vindex && cd ./gemma4-26b.vindex
 
   # Get the cached files if pull already ran
   HF_CACHE="$HOME/.cache/huggingface/hub/models--chrishayuk--gemma-4-26b-a4b-it-vindex-expert-server/snapshots/de60940317a2ec288a6fe0fb5a977ae4e8e923fe"
@@ -339,18 +339,18 @@ fi
 Use it (INFER only):
 
 ```bash
-larql lql 'USE "/home/first/gemma4-26b.vindex"; STATS;'
-larql lql 'USE "/home/first/gemma4-26b.vindex"; INFER "What is 1+2*3?" TOP 5;'
+larql lql 'USE "./gemma4-26b.vindex"; STATS;'
+larql lql 'USE "./gemma4-26b.vindex"; INFER "What is 1+2*3?" TOP 5;'
 
 # These will return no edges (INFER-only vindex):
-larql lql 'USE "/home/first/gemma4-26b.vindex"; DESCRIBE "France" BRIEF;'
+larql lql 'USE "./gemma4-26b.vindex"; DESCRIBE "France" BRIEF;'
 ```
 
 Validate:
 
 ```bash
 # Should show 30 layers, 63.4K features, no relation clusters
-larql lql 'USE "/home/first/gemma4-26b.vindex"; STATS;'
+larql lql 'USE "./gemma4-26b.vindex"; STATS;'
 # Should complete a forward pass
-larql lql 'USE "/home/first/gemma4-26b.vindex"; INFER "What is 2+2?" TOP 3;'
+larql lql 'USE "./gemma4-26b.vindex"; INFER "What is 2+2?" TOP 3;'
 ```

@@ -1,0 +1,4 @@
+# Ignore everything except tutorial.md and .gitignore
+*
+!.gitignore
+!tutorial.md
