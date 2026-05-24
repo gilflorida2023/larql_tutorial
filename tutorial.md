@@ -72,6 +72,7 @@ else
     attn_weights_q4k.bin attn_weights_q4k_manifest.json \
     interleaved_q4k.bin interleaved_q4k_manifest.json \
     lm_head_q4.bin norms.bin weight_manifest.json; do
+    rm -f "$f"
     echo "Downloading $f..."
     curl -L -o "$f" "https://huggingface.co/chrishayuk/gemma-3-4b-it-vindex/resolve/main/$f"
   done
@@ -279,6 +280,7 @@ else
     attn_weights_kquant.bin attn_weights_kquant_manifest.json \
     interleaved_kquant.bin interleaved_kquant_manifest.json \
     lm_head_kquant.bin; do
+    rm -f "$f"
     echo "Downloading $f..."
     curl -L -o "$f" "https://huggingface.co/chrishayuk/granite-4.1-8b-q4k-vindex/resolve/main/$f"
   done
@@ -319,6 +321,7 @@ else
     interleaved_q4k.bin interleaved_q4k_manifest.json \
     norms.bin weight_manifest.json; do
     if [ ! -f "$f" ]; then
+      rm -f "$f"
       echo "Downloading $f..."
       curl -L -o "$f" "https://huggingface.co/chrishayuk/gemma-4-26b-a4b-it-vindex-expert-server/resolve/main/$f"
     fi
@@ -329,6 +332,7 @@ else
   for i in $(seq -w 0 29); do
     f="layers/layer_${i}.weights"
     if [ ! -f "$f" ]; then
+      rm -f "$f"
       echo "Downloading $f..."
       curl -L -o "$f" "https://huggingface.co/chrishayuk/gemma-4-26b-a4b-it-vindex-expert-server/resolve/main/$f"
     fi
